@@ -1,7 +1,7 @@
 /**
  * Questions from a FlatWorker quotation page (server-to-server; the customer's browser never calls Harness).
  * Bearer auth is the FW token (middleware/auth.ts). A question lands in the 'web' account's inbox and is
- * announced to Slack exactly like a WhatsApp message; staff answer in the Harness inbox and
+ * announced to Slack like a WhatsApp message, in the 'web' account's channel (#reply); staff answer in the Harness inbox and
  * dispatchOutboundMessage hands the reply back to FW.
  */
 import { Hono } from 'hono';

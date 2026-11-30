@@ -50,9 +50,9 @@ try {
   assert.equal((await call(question)).status, 503);
   assert.equal((sql.prepare('SELECT COUNT(*) n FROM friends').get() as any).n, 0);
 
-  // The account row the release adds by hand: same Slack channel and locale as the WhatsApp account.
+  // The account row the release adds by hand: the WhatsApp account's locale, announced in #reply (not the WhatsApp channel).
   sql.exec(`INSERT INTO line_accounts(id,channel_id,name,channel_access_token,channel_secret,channel_type,locale,default_slack_channel)
-    SELECT 'web-quote-page','flatworker-quote-page','Flat Travel 見積ページ','not-used','not-used','web',locale,default_slack_channel FROM line_accounts WHERE id='wa';`);
+    SELECT 'web-quote-page','flatworker-quote-page','Flat Travel 見積ページ','not-used','not-used','web',locale,'C_REPLY' FROM line_accounts WHERE id='wa';`);
 
   assert.equal((await call({ ...question, text: '' })).status, 400);
   assert.equal((await call({ ...question, text: 'x'.repeat(2001) })).status, 400);
@@ -65,7 +65,7 @@ try {
   assert.equal(result.ok, true); assert.ok(result.friendId); assert.ok(result.messageId);
   await settle();
   assert.equal(slackPosts.length, 1, 'a question is announced to Slack once');
-  assert.equal(slackPosts[0].channel, 'C_WHATSAPP', 'the same channel as WhatsApp');
+  assert.equal(slackPosts[0].channel, 'C_REPLY', 'announced in #reply, not the WhatsApp channel');
   const friend = sql.prepare('SELECT * FROM friends WHERE id=?').get(result.friendId) as any;
   assert.equal(friend.line_user_id, 'web:' + ref); assert.equal(friend.display_name, 'Alex Example');
   assert.deepEqual(JSON.parse(friend.metadata), { provider: 'web', caseId: 'case-1', quotePageUrl: question.quotePageUrl, staffName: 'Lisa' });
