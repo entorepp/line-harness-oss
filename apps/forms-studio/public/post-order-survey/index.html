@@ -299,9 +299,9 @@ const FIG=()=>({
   <figure><svg viewBox="0 0 62 100" role="img" aria-label="Large size"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="20" width="42" height="70" rx="3"/><path d="M23 20v-10h16v10"/><path d="M10 52h42"/><path d="M16 90v4"/><path d="M46 90v4"/></g></svg><figcaption>${T("Large  over 80L","大型  80L〜")}</figcaption></figure>
  </div>`
 });
-const COUNTRIES=[["Taiwan","台湾","886","🇹🇼"],["Hong Kong","香港","852","🇭🇰"],["Singapore","シンガポール","65","🇸🇬"],["Malaysia","マレーシア","60","🇲🇾"],["Thailand","タイ","66","🇹🇭"],["Indonesia","インドネシア","62","🇮🇩"],["Philippines","フィリピン","63","🇵🇭"],["Vietnam","ベトナム","84","🇻🇳"],["China","中国","86","🇨🇳"],["South Korea","韓国","82","🇰🇷"],["India","インド","91","🇮🇳"],["Australia","オーストラリア","61","🇦🇺"],["New Zealand","ニュージーランド","64","🇳🇿"],["United States","アメリカ","1","🇺🇸"],["Canada","カナダ","1","🇨🇦"],["United Kingdom","イギリス","44","🇬🇧"],["Ireland","アイルランド","353","🇮🇪"],["France","フランス","33","🇫🇷"],["Germany","ドイツ","49","🇩🇪"],["Netherlands","オランダ","31","🇳🇱"],["Belgium","ベルギー","32","🇧🇪"],["Spain","スペイン","34","🇪🇸"],["Italy","イタリア","39","🇮🇹"],["Switzerland","スイス","41","🇨🇭"],["Austria","オーストリア","43","🇦🇹"],["Sweden","スウェーデン","46","🇸🇪"],["Norway","ノルウェー","47","🇳🇴"],["Denmark","デンマーク","45","🇩🇰"],["Finland","フィンランド","358","🇫🇮"],["Poland","ポーランド","48","🇵🇱"],["Israel","イスラエル","972","🇮🇱"],["United Arab Emirates","アラブ首長国連邦","971","🇦🇪"],["Saudi Arabia","サウジアラビア","966","🇸🇦"],["Brazil","ブラジル","55","🇧🇷"],["Mexico","メキシコ","52","🇲🇽"],["Japan","日本","81","🇯🇵"]];
+const COUNTRIES=[["Taiwan","台湾","886","🇹🇼"],["Hong Kong","香港","852","🇭🇰"],["Singapore","シンガポール","65","🇸🇬"],["Malaysia","マレーシア","60","🇲🇾"],["Thailand","タイ","66","🇹🇭"],["Indonesia","インドネシア","62","🇮🇩"],["Philippines","フィリピン","63","🇵🇭"],["Vietnam","ベトナム","84","🇻🇳"],["China","中国","86","🇨🇳"],["South Korea","韓国","82","🇰🇷"],["India","インド","91","🇮🇳"],["Australia","オーストラリア","61","🇦🇺"],["New Zealand","ニュージーランド","64","🇳🇿"],["United States","アメリカ","1","🇺🇸"],["Canada","カナダ","1","🇨🇦"],["United Kingdom","イギリス","44","🇬🇧"],["Ireland","アイルランド","353","🇮🇪"],["France","フランス","33","🇫🇷"],["Germany","ドイツ","49","🇩🇪"],["Netherlands","オランダ","31","🇳🇱"],["Belgium","ベルギー","32","🇧🇪"],["Spain","スペイン","34","🇪🇸"],["Italy","イタリア","39","🇮🇹"],["Switzerland","スイス","41","🇨🇭"],["Austria","オーストリア","43","🇦🇹"],["Sweden","スウェーデン","46","🇸🇪"],["Norway","ノルウェー","47","🇳🇴"],["Denmark","デンマーク","45","🇩🇰"],["Finland","フィンランド","358","🇫🇮"],["Poland","ポーランド","48","🇵🇱"],["Israel","イスラエル","972","🇮🇱"],["United Arab Emirates","アラブ首長国連邦","971","🇦🇪"],["Saudi Arabia","サウジアラビア","966","🇸🇦"],["Argentina","アルゼンチン","54","🇦🇷"],["Brazil","ブラジル","55","🇧🇷"],["Mexico","メキシコ","52","🇲🇽"],["Japan","日本","81","🇯🇵"]];
 const COUNTRY=COUNTRIES.map(c=>[c[3]+" "+c[0], c[3]+" "+c[1], c[0]]).concat([["Other","その他","Other"]]);
-const DIAL=COUNTRIES.map(c=>[c[3]+" "+c[0]+" +"+c[2], c[3]+" "+c[1]+" +"+c[2], "+"+c[2]+" "+c[0]]);
+const DIAL=COUNTRIES.map(c=>[c[3]+" "+c[0]+" +"+c[2], c[3]+" "+c[1]+" +"+c[2], "+"+c[2]+" "+c[0]]).concat([["Other","その他","Other"]]);
 
 /* t: text|email|tel|date|number|select|radio|check|textarea|file|row|adl|upsell
    e/j label · he/hj help · r required · k key · o options · nj 設計メモ · c 条件分岐 */
@@ -312,8 +312,8 @@ const S=[
    cells:[["First name","名"],["Last name(s)","姓"]]},
   {t:"email",e:"Email address",j:"メールアドレス",r:1,ph:"name@example.com"},
   {t:"row",e:"Phone number we can reach you on during the trip",j:"当日連絡がつく電話番号",r:1,
-   he:"The number your driver will call to find you on the day. WhatsApp is fine.",
-   hj:"当日ドライバーが合流のために掛ける番号です。WhatsApp可。",
+   he:"The number your driver will call to find you on the day. WhatsApp is fine. If your country is not listed, choose Other and type the full number with its country code, e.g. +54 9 11 1234 5678.",
+   hj:"当日ドライバーが合流のために掛ける番号です。WhatsApp可。国が一覧にない場合は「その他」を選び、国番号から番号をすべて入力してください（例：+54 9 11 1234 5678）。",
    cells:[["Country","国","select",DIAL,"half"],["Number","電話番号","text",null,"half"]],
    nj:"国番号を手入力させると表記ゆれ（+81／0081／81）が出て発信できない。国を選ぶ方式にして番号本体だけ入力してもらう。"},
   {t:"row",e:"How many of you are travelling?",j:"人数をご選択ください",r:1,k:1,
@@ -344,7 +344,7 @@ const S=[
    r:1,k:1,o:[["Yes","はい"],["No","いいえ"]],
    nj:"実際に入院につながる持病が除外されていれば「保険あり」は実質無効になる。証券からは読み取れないことが多いため設問として残す。"},
   {t:"row",e:"Emergency contact outside Japan",j:"日本国外の緊急連絡先",r:1,k:1,
-   he:"Someone other than the lead traveller.",hj:"代表者以外の方をご記入ください。",
+   he:"Someone other than the lead traveller. If their country is not listed, choose Other and type the full number with its country code.",hj:"代表者以外の方をご記入ください。国が一覧にない場合は「その他」を選び、国番号から番号をすべて入力してください。",
    cells:[["First name","名","text",null,"half"],["Last name(s)","姓","text",null,"half"],["Relationship","続柄","text",null,"half"],["Country","国","select",DIAL,"half"],["Number","電話番号","text",null,"full"]],
    nj:"代表者本人が搬送される事態で連絡が取れなくなるため、代表者以外を指定してもらう。"}
  ]},
