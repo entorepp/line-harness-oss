@@ -14,7 +14,7 @@ interface LineAccountListItem {
   displayName: string
   pictureUrl: string | null
   basicId: string | null
-  channelType?: 'line' | 'whatsapp' | 'kakao' | 'wechat'
+  channelType?: 'line' | 'whatsapp' | 'kakao' | 'wechat' | 'web'
   whatsappBusinessAccountConfigured?: boolean
   isActive: boolean
   createdAt: string
@@ -436,14 +436,14 @@ export default function AccountsPage() {
                       className="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm"
                       style={{ backgroundColor: account.isActive ? '#06C755' : '#9CA3AF' }}
                     >
-                      {account.channelType === 'wechat' ? '微' : account.displayName?.charAt(0) || 'L'}
+                      {account.channelType === 'wechat' ? '微' : account.channelType === 'web' ? 'Q' : account.displayName?.charAt(0) || 'L'}
                     </div>
                   )}
                   <div>
                     <h3 className="text-sm font-bold text-gray-900">{account.displayName}</h3>
                     <p className="text-xs text-gray-400 font-mono">
                       {account.basicId ? `${account.basicId} · ` : ''}
-                      {account.channelType === 'wechat' ? 'AppID' : 'Channel'}: {account.channelId}
+                      {account.channelType === 'wechat' ? 'AppID' : account.channelType === 'web' ? 'FlatWorker ID' : 'Channel'}: {account.channelId}
                     </p>
                   </div>
                 </div>
