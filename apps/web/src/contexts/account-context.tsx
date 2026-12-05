@@ -13,7 +13,7 @@ export interface AccountWithStats {
   displayName?: string
   pictureUrl?: string
   basicId?: string
-  channelType?: 'line' | 'whatsapp' | 'kakao' | 'wechat'
+  channelType?: 'line' | 'whatsapp' | 'kakao' | 'wechat' | 'web'
   whatsappBusinessAccountConfigured?: boolean
   isActive: boolean
   stats?: {
